@@ -1,0 +1,24 @@
+# PadelPOP dependencies — pinned for Python 3.13.
+#
+# NOTE: The task originally specified Python 3.10/3.11 with mediapipe==0.10.9,
+# ultralytics==8.0.196 and tflite-runtime==2.14.0. The working interpreter on
+# this machine is Python 3.13, for which those exact versions have no wheels,
+# so the versions below are the closest 3.13-compatible resolutions:
+#   - mediapipe 0.10.35 (0.10.9 has no 3.13 wheel; 0.10.35 drops the legacy
+#     mp.solutions API, so pose now uses the Tasks API + a downloaded
+#     pose_landmarker_lite.task model in models/).
+#   - tflite-runtime has NO Windows wheels at all -> tensorflow is used instead
+#     (the script's loader falls back to tf.lite.Interpreter automatically).
+#   - ultralytics 8.0.196 has no 3.13 wheel -> 8.4.75.
+
+# Pose + vision core
+mediapipe==0.10.35
+opencv-python==4.13.0.92
+numpy==2.5.0
+
+# Ball detector: TFLite inference (tflite-runtime fallback for Windows)
+tensorflow==2.21.0
+
+# Requested by the task (note: not used directly by test_ball_webcam.py, which
+# loads the TFLite model via tf.lite.Interpreter per the task's Step 3).
+ultralytics==8.4.75

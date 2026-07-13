@@ -1,0 +1,8 @@
+path: C:\Users\farid.drei\Development\PadelShotDetection/data/yolo_labels/tennis_ball
+
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 1
+names: ['ball']
